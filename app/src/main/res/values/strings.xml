@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">LogIn</string>
+    <string name="client_id">722758452481-3500vncc9brqqkp2lnnhfpik3lmg09dp.apps.googleusercontent.com</string>
+
+    <string-array name="frequency_options">
+        <item>Every hour</item>
+        <item>Every 6 hours</item>
+        <item>Every 12 hours</item>
+        <item>Once a day</item>
+    </string-array>
+
+</resources>

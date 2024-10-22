@@ -1,0 +1,91 @@
+package com.example.login;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.Button;
+import android.widget.Toast;
+
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.recyclerview.widget.ItemTouchHelper;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
+public class RemindersActivity extends AppCompatActivity {
+
+    private RecyclerView recyclerViewReminders;
+    private ReminderAdapter reminderAdapter;
+    private List<Reminder> reminderList = new ArrayList<>(); // Declare reminderList here
+    private Button btnAddReminder;
+    ExecutorService executorService = Executors.newSingleThreadExecutor();
+    LiveData<List<Reminder>> liveData;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_reminders);
+
+        recyclerViewReminders = findViewById(R.id.recyclerViewReminders);
+        btnAddReminder = findViewById(R.id.btnAddReminder);
+
+        // Set up RecyclerView
+        recyclerViewReminders.setLayoutManager(new LinearLayoutManager(this));
+        reminderAdapter = new ReminderAdapter(reminderList);
+        recyclerViewReminders.setAdapter(reminderAdapter);
+
+        // Button to add a new reminder
+        btnAddReminder.setOnClickListener(v -> {
+            Intent intent = new Intent(RemindersActivity.this, AddReminderActivity.class);
+            startActivityForResult(intent, 1); // Start activity for result
+        });
+
+        // ItemTouchHelper for swipe to delete
+        ItemTouchHelper itemTouchHelper = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
+            @Override
+            public boolean onMove(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder target) {
+                return false; // No move operation
+            }
+
+            @Override
+            public void onSwiped(RecyclerView.ViewHolder viewHolder, int direction) {
+                int position = viewHolder.getAdapterPosition();
+                reminderList.remove(position);
+                reminderAdapter.notifyItemRemoved(position);
+                Toast.makeText(RemindersActivity.this, "Reminder Deleted", Toast.LENGTH_SHORT).show();
+            }
+        });
+        itemTouchHelper.attachToRecyclerView(recyclerViewReminders);
+        liveData = ReminderDatabase.getInstance(RemindersActivity.this).reminderDao().getAllReminders();
+        liveData.observe(this, reminders -> {
+            if (reminders == null) return;
+            Log.e("TAG", "onCreate: "+reminders );
+            reminderList.clear();
+            reminderList.addAll(reminders);
+            reminderAdapter.notifyDataSetChanged();
+        });
+
+
+
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 1 && resultCode == RESULT_OK && data != null) {
+            Reminder newReminder = (Reminder) data.getSerializableExtra("newReminder");
+            if (newReminder != null) {
+                executorService.execute(() -> ReminderDatabase.getInstance(RemindersActivity.this).reminderDao().insert(newReminder));
+                Toast.makeText(this, "Reminder Added", Toast.LENGTH_SHORT).show();
+            }
+        }
+    }
+}
