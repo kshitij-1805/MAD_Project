@@ -1,6 +1,9 @@
 package com.example.login;
 
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.Intent;
+import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -72,9 +75,20 @@ public class RemindersActivity extends AppCompatActivity {
             reminderList.addAll(reminders);
             reminderAdapter.notifyDataSetChanged();
         });
+    }
 
+    // Call this method in onCreate or a suitable initialization method
+    private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            CharSequence name = "Medicine Reminder";
+            String description = "Channel for Medicine Reminder Notifications";
+            int importance = NotificationManager.IMPORTANCE_HIGH;
+            NotificationChannel channel = new NotificationChannel("med_reminder_channel", name, importance);
+            channel.setDescription(description);
 
-
+            NotificationManager notificationManager = getSystemService(NotificationManager.class);
+            notificationManager.createNotificationChannel(channel);
+        }
     }
 
     @Override

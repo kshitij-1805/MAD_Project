@@ -8,9 +8,9 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
-
 import androidx.appcompat.app.AppCompatActivity;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -29,9 +29,7 @@ public class AIActivity extends AppCompatActivity {
     private EditText etSymptoms;
     private Button btnSubmit;
     private TextView tvResponse;
-    private static final String GEMINI_API_KEY = "AIzaSyAyVtzmwuT_lcUpmSZrcRTdMcdK6a1Fmhk";
-
-    // Replace with your actual API key
+    private static final String GEMINI_API_KEY = "AIzaSyAyVtzmwuT_lcUpmSZrcRTdMcdK6a1Fmhk"; // Replace with your actual API key
     private static final String GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta2/models/gemini-pro:generateText";
 
     @Override
@@ -41,7 +39,6 @@ public class AIActivity extends AppCompatActivity {
 
         etSymptoms = findViewById(R.id.etSymptoms);
         btnSubmit = findViewById(R.id.btnSubmit);
-        final String GEMINI_API_KEY = "AIzaSyCtTk1fljFpKiSXvZISmsATUb-odzudZXA";
         tvResponse = findViewById(R.id.tvResponse);
 
         btnSubmit.setOnClickListener(v -> getSuggestions());
@@ -88,6 +85,8 @@ public class AIActivity extends AppCompatActivity {
                 } else {
                     // Log the error response code and message
                     String errorResponse = response.body() != null ? response.body().string() : "No response body";
+                    runOnUiThread(() -> tvResponse.setText(errorResponse));
+
                     runOnUiThread(() -> {
                         Toast.makeText(AIActivity.this, "Error: " + response.code() + " " + errorResponse, Toast.LENGTH_SHORT).show();
                     });
@@ -105,25 +104,22 @@ public class AIActivity extends AppCompatActivity {
     private String parseGeminiResponse(String responseData) {
         try {
             JSONObject jsonObject = new JSONObject(responseData);
-            // Assuming the AI response is within the "candidates" array
+            // Check if response contains the "candidates" array
             if (jsonObject.has("candidates")) {
-                org.json.JSONArray candidates = jsonObject.getJSONArray("candidates");
+                JSONArray candidates = jsonObject.getJSONArray("candidates");
                 if (candidates.length() > 0) {
                     JSONObject candidate = candidates.getJSONObject(0);
                     if (candidate.has("output")) {
                         return candidate.getString("output");
                     } else {
-                        //Handle missing "output" here:
                         Log.e("AIActivity", "Response doesn't contain 'output' field: " + responseData);
-                        return "No response from model"; //or any appropriate message
+                        return "No response from model";
                     }
                 } else {
-                    //Handle empty candidates array here:
                     Log.e("AIActivity", "Candidates array is empty: " + responseData);
                     return "No response from model";
                 }
             } else {
-                //Handle missing "candidates" here:
                 Log.e("AIActivity", "Response doesn't contain 'candidates' field: " + responseData);
                 return "No response from model";
             }

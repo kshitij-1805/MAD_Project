@@ -1,9 +1,13 @@
 package com.example.login;
 
+import android.app.AlarmManager;
 import android.app.DatePickerDialog;
+import android.app.PendingIntent;
 import android.app.TimePickerDialog;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -12,6 +16,8 @@ import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.Spinner;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
@@ -29,7 +35,12 @@ public class AddReminderActivity extends AppCompatActivity {
     private String selectedDate = "None";
     private String selectedTime = "None";
     private String selectedFrequency = "";
+    private static int reminderIdCounter = 0; // Static counter for unique IDs
 
+    // Method to get the next unique reminder ID
+    private int getNextReminderId() {
+        return reminderIdCounter++;
+    }
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -120,18 +131,60 @@ public class AddReminderActivity extends AppCompatActivity {
 
         // Ensure no fields are empty
         if (medicineName.isEmpty() || dosage.isEmpty() || selectedDate.equals("None") || selectedTime.equals("None")) {
-            // Show a message (e.g., Toast) that fields are missing
+            Toast.makeText(this, "Please fill in all fields", Toast.LENGTH_SHORT).show();
             return;
         }
 
         // Create a new reminder
         Reminder reminder = new Reminder(medicineName, dosage, selectedFrequency, selectedTime, getSelectedDays());
 
+//        reminder.setId(getNextReminderId());
+//        scheduleNotification(reminder);
         // Return to main activity or update the RecyclerView
         Intent intent = new Intent();
         intent.putExtra("newReminder", reminder); // Sending data back
         setResult(RESULT_OK, intent);
         finish(); // Close the activity
+    }
+
+
+    private void scheduleNotification(Reminder reminder) {
+        // Parse the selected date and time
+        String[] dateParts = selectedDate.split("/");
+        String[] timeParts = selectedTime.split(":");
+
+        int selectedYear = Integer.parseInt(dateParts[2]);
+        int selectedMonth = Integer.parseInt(dateParts[1]) - 1; // Months are 0-indexed
+        int selectedDay = Integer.parseInt(dateParts[0]);
+        int selectedHour = Integer.parseInt(timeParts[0]);
+        int selectedMinute = Integer.parseInt(timeParts[1]);
+
+        // Set up the calendar with the selected date and time
+        Calendar calendar = Calendar.getInstance();
+        calendar.set(Calendar.YEAR, selectedYear);
+        calendar.set(Calendar.MONTH, selectedMonth);
+        calendar.set(Calendar.DAY_OF_MONTH, selectedDay);
+        calendar.set(Calendar.HOUR_OF_DAY, selectedHour);
+        calendar.set(Calendar.MINUTE, selectedMinute);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+
+        // Check if the selected time is in the past
+        if (calendar.getTimeInMillis() < System.currentTimeMillis()) {
+            // If the selected time is in the past, add one day
+            calendar.add(Calendar.DAY_OF_MONTH, 1);
+        }
+
+        // Create the notification intent
+        Intent notificationIntent = new Intent(this, NotificationReceiver.class);
+        notificationIntent.putExtra("medicineName", reminder.getMedicineName());
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(this, reminder.getId(), notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
+
+        // Schedule the alarm
+        AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+        if (alarmManager != null) {
+            alarmManager.setExact(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), pendingIntent);
+        }
     }
 
     private List<String> getSelectedDays() {
