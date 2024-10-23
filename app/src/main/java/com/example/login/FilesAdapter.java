@@ -3,6 +3,8 @@ package com.example.login;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.text.Html;
+import android.text.method.LinkMovementMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -30,10 +32,16 @@ public class FilesAdapter extends RecyclerView.Adapter<FilesAdapter.ViewHolder> 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         UploadedFile uploadedFile = uploadedFiles.get(position);
-        holder.tvFileName.setText(uploadedFile.getFileName());
-        holder.tvFileUrl.setText(uploadedFile.getFileUrl());
 
-        holder.itemView.setOnClickListener(v -> {
+        // Set original file name
+        holder.tvFileName.setText(uploadedFile.getOriginalFileName());
+
+        // Set clickable text for download
+        String clickableText = "<a href=\"" + uploadedFile.getFileUrl() + "\">Click here to download</a>";
+        holder.tvFileUrl.setText(Html.fromHtml(clickableText));
+        holder.tvFileUrl.setMovementMethod(LinkMovementMethod.getInstance()); // Make the link clickable
+
+        holder.tvFileUrl.setOnClickListener(v -> {
             Intent intent = new Intent(Intent.ACTION_VIEW);
             intent.setData(Uri.parse(uploadedFile.getFileUrl()));
             context.startActivity(intent);

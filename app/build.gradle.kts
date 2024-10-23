@@ -54,7 +54,7 @@ dependencies {
     implementation ("com.squareup.okhttp3:okhttp:4.9.3")
     implementation ("com.squareup.okhttp3:logging-interceptor:4.9.3")
     implementation("com.google.ai.client.generativeai:generativeai:0.7.0")
-
+//    implementation ("com.google.firebase:firebase-auth:23.2.0")
     // Required for one-shot operations (to use `ListenableFuture` from Guava Android)
     implementation("com.google.guava:guava:31.0.1-android")
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
