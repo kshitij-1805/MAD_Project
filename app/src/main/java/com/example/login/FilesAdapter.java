@@ -13,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import java.util.List;
 
+/** @noinspection ALL*/
 public class FilesAdapter extends RecyclerView.Adapter<FilesAdapter.ViewHolder> {
     private Context context;
     private List<UploadedFile> uploadedFiles;

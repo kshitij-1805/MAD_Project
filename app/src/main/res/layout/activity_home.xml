@@ -58,5 +58,13 @@
         android:layout_below="@id/btnMedicineReminders"
         android:layout_marginTop="10dp"
         android:text="AI Assistant"/>
+    <Button
+        android:id="@+id/btnLogOut"
+        android:layout_width="200dp"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/btnAIAssistant"
+        android:layout_marginTop="10dp"
+        android:text="Log Out"/>
 
 </RelativeLayout>

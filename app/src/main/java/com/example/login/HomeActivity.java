@@ -1,5 +1,6 @@
 package com.example.login;
 
+import android.annotation.SuppressLint;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -26,8 +27,9 @@ public class HomeActivity extends AppCompatActivity {
     private FirebaseFirestore firestore;
     private TextView tvUserName, tvLastLogin;
     private ShapeableImageView profileImage;
-    private Button btnMyDocuments, btnMedicineReminders, btnAIAssistant;
+    private Button btnMyDocuments, btnMedicineReminders, btnAIAssistant, btnLogOut;
 
+    @SuppressLint("SetTextI18n")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -44,6 +46,7 @@ public class HomeActivity extends AppCompatActivity {
         btnMyDocuments = findViewById(R.id.btnMyDocuments);
         btnMedicineReminders = findViewById(R.id.btnMedicineReminders);
         btnAIAssistant = findViewById(R.id.btnAIAssistant);
+        btnLogOut = findViewById(R.id.btnLogOut);
 
         // Check if the user is signed in
         FirebaseUser currentUser = auth.getCurrentUser();
@@ -72,6 +75,15 @@ public class HomeActivity extends AppCompatActivity {
             startActivity(new Intent(HomeActivity.this, MainActivity.class));
             finish();
         }
+
+        btnLogOut.setOnClickListener(new View.OnClickListener(){
+            public void onClick(View view){
+                auth.signOut();
+                startActivity(new Intent(HomeActivity.this, MainActivity.class));
+                finish();
+                Toast.makeText(HomeActivity.this, "Logged out successfully", Toast.LENGTH_SHORT).show();
+            }
+        });
 
         // Button listeners
         btnMyDocuments.setOnClickListener(view -> startActivity(new Intent(HomeActivity.this, DocumentsActivity.class)));
