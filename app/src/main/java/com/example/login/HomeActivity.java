@@ -45,14 +45,14 @@ public class HomeActivity extends AppCompatActivity {
         tvLastLogin = findViewById(R.id.tvLastLogin);
         btnMyDocuments = findViewById(R.id.btnMyDocuments);
         btnMedicineReminders = findViewById(R.id.btnMedicineReminders);
-        btnAIAssistant = findViewById(R.id.btnAIAssistant);
+//        btnAIAssistant = findViewById(R.id.btnAIAssistant);
         btnLogOut = findViewById(R.id.btnLogOut);
 
         // Check if the user is signed in
         FirebaseUser currentUser = auth.getCurrentUser();
         if (currentUser != null) {
             // User is signed in, display user info
-            tvUserName.setText("Welcome, " + currentUser.getDisplayName());
+            tvUserName.setText(currentUser.getDisplayName());
 
             // Retrieve and format last sign-in timestamp
             long lastSignInTimestamp = currentUser.getMetadata().getLastSignInTimestamp();
@@ -88,6 +88,6 @@ public class HomeActivity extends AppCompatActivity {
         // Button listeners
         btnMyDocuments.setOnClickListener(view -> startActivity(new Intent(HomeActivity.this, DocumentsActivity.class)));
         btnMedicineReminders.setOnClickListener(view -> startActivity(new Intent(HomeActivity.this, RemindersActivity.class)));
-        btnAIAssistant.setOnClickListener(view -> startActivity(new Intent(HomeActivity.this, AIActivity.class)));
+//        btnAIAssistant.setOnClickListener(view -> startActivity(new Intent(HomeActivity.this, AIActivity.class)));
     }
 }

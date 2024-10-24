@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/backGround"
     android:orientation="vertical"
     android:padding="16dp">
 
@@ -11,13 +12,15 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:scrollbars="vertical" />
+        android:scrollbars="vertical"
+        />
 
     <!-- Button to add a new reminder -->
     <Button
         android:id="@+id/btnAddReminder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
         android:text="Add New Reminder"
-        android:layout_marginTop="16dp" />
+        />
 </LinearLayout>

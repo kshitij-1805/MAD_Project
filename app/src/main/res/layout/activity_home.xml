@@ -14,22 +14,35 @@
         android:layout_height="100dp"
         android:layout_alignParentTop="true"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="100dp" />
+        android:layout_marginTop="120dp"
+        app:shapeAppearanceOverlay="@style/roundedImageView" />
 
     <TextView
-        android:id="@+id/tvUserName"
+        android:id="@+id/Welcome"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/profileImage"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="10dp"
-        android:textSize="18sp"
+        android:layout_marginTop="20dp"
+        android:textColor="@color/foreGround"
+        android:text="Welcome,"
+        android:textSize="20sp" />
+    <TextView
+        android:id="@+id/tvUserName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/Welcome"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="5dp"
+        android:textColor="@color/foreGround"
+        android:textSize="20sp"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvLastLogin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textColor="@color/foreGround"
         android:layout_below="@id/tvUserName"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="10dp" />
@@ -38,9 +51,10 @@
         android:id="@+id/btnMyDocuments"
         android:layout_below="@id/tvLastLogin"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="50dp"
+        android:layout_marginTop="60dp"
         android:text="My Documents"
         android:backgroundTint="@color/foreGround"
+        android:textColor="@color/backGround"
         android:layout_width="320dp"
         android:layout_height="75dp"
         android:textSize="19sp"
@@ -53,6 +67,7 @@
         android:layout_marginTop="20dp"
         android:text="Medicine Reminders"
         android:backgroundTint="@color/foreGround"
+        android:textColor="@color/backGround"
         android:layout_width="320dp"
         android:layout_height="75dp"
         android:textSize="19sp"
@@ -60,14 +75,18 @@
 
     <Button
         android:id="@+id/btnLogOut"
-        android:layout_below="@id/btnMedicineReminders"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="20dp"
-        android:text="Log Out"
-        android:backgroundTint="@color/foreGround"
         android:layout_width="320dp"
         android:layout_height="75dp"
-        android:textSize="19sp"
-        app:cornerRadius="12dp"/>
+        android:layout_below="@id/btnMedicineReminders"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="50dp"
+        android:layout_marginBottom="70dp"
+        android:backgroundTint="@color/backGround"
+        android:text="Log Out"
+        android:textColor="@color/foreGround"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:cornerRadius="12dp" />
 
 </RelativeLayout>

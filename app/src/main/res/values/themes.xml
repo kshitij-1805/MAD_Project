@@ -6,11 +6,12 @@
     </style>
     <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Primary brand color -->
-        <item name="colorPrimary">@color/backGround</item>
+        <item name="colorPrimary">@color/foreGround</item>
 
         <!-- Secondary brand color -->
-        <item name="colorSecondary">@color/foreGround</item>
-
+        <item name="colorSecondary">@color/backGround</item>
+<!--        android:textColor="@color/backGround"-->
+        <item name="android:textColor">@color/backGround</item>
         <!-- Background and text colors -->
     </style>
 

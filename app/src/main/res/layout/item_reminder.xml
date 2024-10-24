@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@color/backGround"
     android:orientation="vertical"
     android:padding="8dp">
 
@@ -10,29 +11,34 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Medicine Name"
+        android:textColor="@color/foreGround"
         android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvDosage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textColor="@color/foreGround"
         android:text="Dosage" />
 
     <TextView
         android:id="@+id/tvFrequency"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textColor="@color/foreGround"
         android:text="Frequency" />
 
     <TextView
         android:id="@+id/tvTiming"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textColor="@color/foreGround"
         android:text="Timing" />
 
     <TextView
         android:id="@+id/tvDays"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:textColor="@color/foreGround"
         android:text="Days" />
 </LinearLayout>
