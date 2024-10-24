@@ -2,12 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-
-        <color name="colorPrimary">#6200EE</color> <!-- Replace with your desired primary color -->
-        <color name="colorPrimaryDark">#3700B3</color>
-        <color name="colorAccent">#03DAC5</color>
-        <color name="backGround">#e0fbfc</color>
-        <color name="foreGround">#3d5a80</color>
-        <color name="brandLighBlue">#98c1d9</color>
-        <color name="brandDarkestBlue">#293241</color>
+    <color name="colorPrimary">#6200EE</color>
+    <color name="colorPrimaryDark">#3700B3</color>
+    <color name="colorAccent">#03DAC5</color>
+    <color name="backGround">#e0fbfc</color>
+    <color name="foreGround">#3d5a80</color>
+    <color name="brandLighBlue">#98c1d9</color>
+    <color name="brandDarkestBlue">#293241</color>
+    <color name="gray">#808080</color> <!-- Add gray color if not already defined -->
 </resources>

@@ -6,14 +6,24 @@
     android:layout_height="match_parent"
     android:background="#E0FBFC"
     tools:context=".MainActivity">
-<!--add logo-->
-    <com.google.android.material.imageview.ShapeableImageView
+
+<!--    <com.google.android.material.imageview.ShapeableImageView-->
+<!--        android:id="@+id/profileImage"-->
+<!--        android:layout_width="150sp"-->
+<!--        android:layout_height="150sp"-->
+<!--        android:layout_centerHorizontal="true"-->
+<!--        android:layout_marginTop="40sp"-->
+<!--        app:shapeAppearanceOverlay="@style/roundedImageView" />-->
+
+
+    <ImageView
         android:id="@+id/profileImage"
-        android:layout_width="150sp"
-        android:layout_height="150sp"
+        android:layout_width="300sp"
+        android:layout_height="300sp"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="40sp"
-        app:shapeAppearanceOverlay="@style/roundedImageView" />
+        app:shapeAppearanceOverlay="@style/roundedImageView"
+        app:srcCompat="@drawable/logo" />
 
     <TextView
         android:id="@+id/nameTv"
@@ -22,6 +32,7 @@
         android:layout_below="@+id/profileImage"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="10sp" />
+
 
     <TextView
         android:id="@+id/mailTv"
@@ -37,12 +48,8 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/mailTv"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="40sp"
+        android:layout_marginTop="0sp"
         android:background="#3D5A80" />
-
-    <!--    curved edges for buttons-->
-
-    <!--    bg #293241-->
 
 
 

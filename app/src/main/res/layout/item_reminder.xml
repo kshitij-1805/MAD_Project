@@ -11,6 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Medicine Name"
+        android:textSize="15sp"
         android:textColor="@color/foreGround"
         android:textStyle="bold" />
 
@@ -41,4 +42,10 @@
         android:layout_height="wrap_content"
         android:textColor="@color/foreGround"
         android:text="Days" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="2dp"
+        android:background="@color/foreGround"
+        android:layout_marginTop="16dp" />
 </LinearLayout>

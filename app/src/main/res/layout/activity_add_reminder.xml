@@ -2,25 +2,33 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/backGround"
     android:padding="16dp">
 
     <LinearLayout
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
         <!-- Medicine Name -->
         <EditText
+            android:textColor="@color/foreGround"
+            android:textColorHint="@color/foreGround"
             android:id="@+id/etMedicineName"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
             android:hint="Medicine Name" />
 
         <!-- Dosage -->
         <EditText
             android:id="@+id/etDosage"
+            android:textColor="@color/foreGround"
+            android:textColorHint="@color/foreGround"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
             android:hint="Dosage" />
 
         <!-- Frequency Spinner -->
@@ -28,102 +36,135 @@
             android:id="@+id/spinnerFrequency"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" />
+            android:layout_marginTop="15dp"
+            style="@style/CustomSpinnerStyle"/>
 
         <!-- Date Picker Button -->
         <Button
             android:id="@+id/btnSelectDate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_width="320dp"
+            android:layout_height="50dp"
+            android:backgroundTint="@color/foreGround"
+            android:textColor="@color/backGround"
+            android:layout_marginTop="22dp"
             android:text="Select Date"
-            android:layout_marginTop="16dp" />
+            app:cornerRadius="12dp" />
 
         <!-- Selected Date TextView -->
         <TextView
             android:id="@+id/tvSelectedDate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Selected Date: None"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="8dp"
+            android:textColor="@color/foreGround"
+            android:textStyle="bold"
+            android:text="Selected Date: None" />
 
         <!-- Time Picker Button -->
         <Button
             android:id="@+id/btnSelectTime"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_width="320dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="15dp"
+            android:backgroundTint="@color/foreGround"
+            android:textColor="@color/backGround"
             android:text="Select Time"
-            android:layout_marginTop="8dp" />
+            app:cornerRadius="12dp" />
 
         <!-- Selected Time TextView -->
         <TextView
             android:id="@+id/tvSelectedTime"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Selected Time: None"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="8dp"
+            android:textColor="@color/foreGround"
+            android:textStyle="bold"
+            android:text="Selected Time: None" />
 
         <!-- Day Selection -->
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Select Days:"
-            android:textSize="16sp"
-            android:layout_marginTop="16dp" />
+        <Button
+            android:id="@+id/SelectDays"
+            android:layout_width="320dp"
+            android:layout_height="50dp"
+            android:layout_marginTop="15dp"
+            android:backgroundTint="@color/foreGround"
+            android:textColor="@color/backGround"
+            android:text="Select Days"
+            app:cornerRadius="12dp"
+            android:enabled="false"/>
 
         <CheckBox
             android:id="@+id/cbAllDays"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/foreGround"
+            android:buttonTint="@color/checkbox_color_selector"
             android:text="All Days" />
 
         <CheckBox
             android:id="@+id/cbMonday"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/foreGround"
+            android:buttonTint="@color/checkbox_color_selector"
             android:text="Monday" />
 
         <CheckBox
             android:id="@+id/cbTuesday"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/foreGround"
+            android:buttonTint="@color/checkbox_color_selector"
             android:text="Tuesday" />
 
         <CheckBox
             android:id="@+id/cbWednesday"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/foreGround"
+            android:buttonTint="@color/checkbox_color_selector"
             android:text="Wednesday" />
 
         <CheckBox
             android:id="@+id/cbThursday"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/foreGround"
+            android:buttonTint="@color/checkbox_color_selector"
             android:text="Thursday" />
 
         <CheckBox
             android:id="@+id/cbFriday"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/foreGround"
+            android:buttonTint="@color/checkbox_color_selector"
             android:text="Friday" />
 
         <CheckBox
             android:id="@+id/cbSaturday"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/foreGround"
+            android:buttonTint="@color/checkbox_color_selector"
             android:text="Saturday" />
 
         <CheckBox
             android:id="@+id/cbSunday"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:textColor="@color/foreGround"
+            android:buttonTint="@color/checkbox_color_selector"
             android:text="Sunday" />
 
         <!-- Save Reminder Button -->
         <Button
             android:id="@+id/btnSaveReminder"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_width="320dp"
+            android:layout_height="60dp"
+            android:layout_marginTop="16dp"
+            android:backgroundTint="@color/foreGround"
             android:text="Save Reminder"
-            android:layout_marginTop="16dp" />
+            app:cornerRadius="12dp" />
     </LinearLayout>
 </ScrollView>

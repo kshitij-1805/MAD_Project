@@ -9,17 +9,16 @@ import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.Log;
-import android.view.View;
-import android.widget.Button;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.LiveData;
-import androidx.lifecycle.MutableLiveData;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,8 +29,8 @@ public class RemindersActivity extends AppCompatActivity {
 
     private RecyclerView recyclerViewReminders;
     private ReminderAdapter reminderAdapter;
-    private List<Reminder> reminderList = new ArrayList<>(); // Declare reminderList here
-    private Button btnAddReminder;
+    private List<Reminder> reminderList = new ArrayList<>();
+    private FloatingActionButton btnAddReminder; // Change Button to FloatingActionButton
     ExecutorService executorService = Executors.newSingleThreadExecutor();
     LiveData<List<Reminder>> liveData;
 
@@ -41,24 +40,24 @@ public class RemindersActivity extends AppCompatActivity {
         setContentView(R.layout.activity_reminders);
 
         recyclerViewReminders = findViewById(R.id.recyclerViewReminders);
-        btnAddReminder = findViewById(R.id.btnAddReminder);
+        btnAddReminder = findViewById(R.id.btnAddReminder); // Update the ID to fabAddReminder
 
         // Set up RecyclerView
         recyclerViewReminders.setLayoutManager(new LinearLayoutManager(this));
         reminderAdapter = new ReminderAdapter(reminderList);
         recyclerViewReminders.setAdapter(reminderAdapter);
 
-        // Button to add a new reminder
+        // FloatingActionButton to add a new reminder
         btnAddReminder.setOnClickListener(v -> {
             Intent intent = new Intent(RemindersActivity.this, AddReminderActivity.class);
-            startActivityForResult(intent, 1); // Start activity for result
+            startActivityForResult(intent, 1);
         });
 
         // ItemTouchHelper for swipe to delete
         ItemTouchHelper itemTouchHelper = new ItemTouchHelper(new ItemTouchHelper.SimpleCallback(0, ItemTouchHelper.LEFT) {
             @Override
             public boolean onMove(RecyclerView recyclerView, RecyclerView.ViewHolder viewHolder, RecyclerView.ViewHolder target) {
-                return false; // No move operation
+                return false;
             }
 
             @Override
@@ -70,17 +69,22 @@ public class RemindersActivity extends AppCompatActivity {
             }
         });
         itemTouchHelper.attachToRecyclerView(recyclerViewReminders);
+
+        // Load reminders from the database
         liveData = ReminderDatabase.getInstance(RemindersActivity.this).reminderDao().getAllReminders();
         liveData.observe(this, reminders -> {
             if (reminders == null) return;
-            Log.e("TAG", "onCreate: "+reminders );
+            Log.e("TAG", "onCreate: " + reminders);
             reminderList.clear();
             reminderList.addAll(reminders);
             reminderAdapter.notifyDataSetChanged();
         });
+
+        // Create notification channel
+        createNotificationChannel();
     }
 
-    // Call this method in onCreate or a suitable initialization method
+    // Create notification channel
     private void createNotificationChannel() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             CharSequence name = "Medicine Reminder";

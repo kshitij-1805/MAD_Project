@@ -51,7 +51,7 @@ public class HomeActivity extends AppCompatActivity {
         FirebaseUser currentUser = auth.getCurrentUser();
         if (currentUser != null) {
             // User is signed in, display user info
-            tvUserName.setText("Welcome, " + currentUser.getDisplayName());
+            tvUserName.setText(currentUser.getDisplayName());
 
             // Retrieve and format last sign-in timestamp
             long lastSignInTimestamp = currentUser.getMetadata().getLastSignInTimestamp();

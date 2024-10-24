@@ -7,11 +7,13 @@
     <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Primary brand color -->
         <item name="colorPrimary">@color/foreGround</item>
-
+        <item name="android:fontFamily">@font/my_custom_font</item>
         <!-- Secondary brand color -->
         <item name="colorSecondary">@color/backGround</item>
 <!--        android:textColor="@color/backGround"-->
         <item name="android:textColor">@color/backGround</item>
+<!--        android:textAllCaps="false"-->
+        <item name="textAllCaps">"false"</item>
         <!-- Background and text colors -->
     </style>
 

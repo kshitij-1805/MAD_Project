@@ -61,6 +61,8 @@ dependencies {
     // Required for streaming operations (to use `Publisher` from Reactive Streams)
     implementation("org.reactivestreams:reactive-streams:1.0.4")
     annotationProcessor(libs.room.compiler)
+    implementation (libs.appcompat.v161) // or the latest version
+    implementation (libs.material.v1110) // or the latest version
 
 
 }

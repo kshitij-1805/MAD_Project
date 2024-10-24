@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -12,81 +13,100 @@
         android:id="@+id/profileImage"
         android:layout_width="100dp"
         android:layout_height="100dp"
-        android:layout_alignParentTop="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="120dp"
-        app:shapeAppearanceOverlay="@style/roundedImageView" />
+        app:shapeAppearanceOverlay="@style/roundedImageView"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="80dp" />
 
     <TextView
         android:id="@+id/Welcome"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/profileImage"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="20dp"
-        android:textColor="@color/foreGround"
         android:text="Welcome,"
-        android:textSize="20sp" />
+        android:textColor="@color/foreGround"
+        android:textSize="22sp"
+        app:layout_constraintTop_toBottomOf="@id/profileImage"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="30dp" />
+
     <TextView
         android:id="@+id/tvUserName"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/Welcome"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="5dp"
         android:textColor="@color/foreGround"
-        android:textSize="20sp"
-        android:textStyle="bold" />
+        android:textSize="22sp"
+        android:textStyle="bold"
+        app:layout_constraintTop_toBottomOf="@id/Welcome"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <TextView
         android:id="@+id/tvLastLogin"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textColor="@color/foreGround"
-        android:layout_below="@id/tvUserName"
-        android:layout_centerHorizontal="true"
+        app:layout_constraintTop_toBottomOf="@id/tvUserName"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="10dp" />
 
     <Button
         android:id="@+id/btnMyDocuments"
-        android:layout_below="@id/tvLastLogin"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="60dp"
+        android:layout_width="300dp"
+        android:layout_height="65dp"
         android:text="My Documents"
         android:backgroundTint="@color/foreGround"
         android:textColor="@color/backGround"
-        android:layout_width="320dp"
-        android:layout_height="75dp"
-        android:textSize="19sp"
-        app:cornerRadius="12dp" />
+        android:textSize="17sp"
+        app:cornerRadius="12dp"
+        android:textAllCaps="false"
+        app:layout_constraintTop_toBottomOf="@id/tvLastLogin"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="60dp" />
 
     <Button
         android:id="@+id/btnMedicineReminders"
-        android:layout_below="@id/btnMyDocuments"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="20dp"
+        android:layout_width="300dp"
+        android:layout_height="65dp"
         android:text="Medicine Reminders"
         android:backgroundTint="@color/foreGround"
         android:textColor="@color/backGround"
-        android:layout_width="320dp"
-        android:layout_height="75dp"
-        android:textSize="19sp"
-        app:cornerRadius="12dp"/>
+        android:textSize="17sp"
+        app:cornerRadius="12dp"
+        android:textAllCaps="false"
+        app:layout_constraintTop_toBottomOf="@id/btnMyDocuments"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="20dp" />
 
     <Button
         android:id="@+id/btnLogOut"
-        android:layout_width="320dp"
-        android:layout_height="75dp"
-        android:layout_below="@id/btnMedicineReminders"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="50dp"
-        android:layout_marginBottom="70dp"
-        android:backgroundTint="@color/backGround"
+        android:layout_width="300dp"
+        android:layout_height="65dp"
         android:text="Log Out"
+        android:backgroundTint="@color/backGround"
         android:textColor="@color/foreGround"
-        android:textSize="22sp"
+        android:textSize="19sp"
         android:textStyle="bold"
-        app:cornerRadius="12dp" />
+        app:cornerRadius="12dp"
+        android:textAllCaps="false"
+        app:layout_constraintTop_toBottomOf="@id/btnMedicineReminders"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="50dp"
+        android:layout_marginBottom="80dp" />
 
-</RelativeLayout>
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="248dp"
+        app:layout_constraintBottom_toTopOf="@+id/btnMyDocuments"
+        app:layout_constraintEnd_toStartOf="@+id/profileImage"
+        app:srcCompat="@drawable/logo_small" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

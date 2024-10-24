@@ -57,11 +57,11 @@ public class MainActivity extends AppCompatActivity {
                                 public void onComplete(@NonNull Task<AuthResult> task) {
                                     if (task.isSuccessful()) {
                                         // No need to reinitialize auth
-                                        Glide.with(MainActivity.this)
-                                                .load(signInAccount.getPhotoUrl()) // Directly use signInAccount's photo URL
-                                                .into(imageView);
-                                        name.setText(signInAccount.getDisplayName());
-                                        mail.setText(signInAccount.getEmail());
+//                                        Glide.with(MainActivity.this)
+//                                                .load(signInAccount.getPhotoUrl()) // Directly use signInAccount's photo URL
+//                                                .into(imageView);
+//                                        name.setText(signInAccount.getDisplayName());
+//                                        mail.setText(signInAccount.getEmail());
                                         Intent intent = new Intent(MainActivity.this, HomeActivity.class);
                                         startActivity(intent);
                                         Toast.makeText(MainActivity.this, "Signed in Successfully", Toast.LENGTH_SHORT).show();
@@ -90,9 +90,6 @@ public class MainActivity extends AppCompatActivity {
         });
 
         FirebaseApp.initializeApp(this);
-        imageView = findViewById(R.id.profileImage);
-        name = findViewById(R.id.nameTv);
-        mail = findViewById(R.id.mailTv);
 
         GoogleSignInOptions options = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken(getString(R.string.client_id))

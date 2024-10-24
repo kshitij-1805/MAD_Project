@@ -66,10 +66,10 @@ public class AddReminderActivity extends AppCompatActivity {
         cbSaturday = findViewById(R.id.cbSaturday);
         cbSunday = findViewById(R.id.cbSunday);
 
-        // Setup frequency spinner
+// In AddReminderActivity.java
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this,
-                R.array.frequency_options, android.R.layout.simple_spinner_item);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+                R.array.frequency_options, R.layout.custom_spinner_dropdown_item);
+        adapter.setDropDownViewResource(R.layout.custom_spinner_dropdown_item);
         spinnerFrequency.setAdapter(adapter);
 
         spinnerFrequency.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
