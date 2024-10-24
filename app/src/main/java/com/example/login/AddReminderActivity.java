@@ -38,6 +38,9 @@ public class AddReminderActivity extends AppCompatActivity {
     private static int reminderIdCounter = 0; // Static counter for unique IDs
 
     // Method to get the next unique reminder ID
+
+    //not being called
+
     private int getNextReminderId() {
         return reminderIdCounter++;
     }
@@ -138,17 +141,18 @@ public class AddReminderActivity extends AppCompatActivity {
         // Create a new reminder
         Reminder reminder = new Reminder(medicineName, dosage, selectedFrequency, selectedTime, getSelectedDays());
 
-//        reminder.setId(getNextReminderId());
-//        scheduleNotification(reminder);
+        reminder.setId(getNextReminderId());
+        scheduleNotification(reminder);
         // Return to main activity or update the RecyclerView
         Intent intent = new Intent();
         intent.putExtra("newReminder", reminder); // Sending data back
+        intent.putExtra("timestamp", scheduleNotification(reminder)); // Sending data back
         setResult(RESULT_OK, intent);
         finish(); // Close the activity
     }
 
 
-    private void scheduleNotification(Reminder reminder) {
+    private long scheduleNotification(Reminder reminder) {
         // Parse the selected date and time
         String[] dateParts = selectedDate.split("/");
         String[] timeParts = selectedTime.split(":");
@@ -175,16 +179,9 @@ public class AddReminderActivity extends AppCompatActivity {
             calendar.add(Calendar.DAY_OF_MONTH, 1);
         }
 
+        return calendar.getTimeInMillis();
         // Create the notification intent
-        Intent notificationIntent = new Intent(this, NotificationReceiver.class);
-        notificationIntent.putExtra("medicineName", reminder.getMedicineName());
-        PendingIntent pendingIntent = PendingIntent.getBroadcast(this, reminder.getId(), notificationIntent, PendingIntent.FLAG_UPDATE_CURRENT);
 
-        // Schedule the alarm
-        AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
-        if (alarmManager != null) {
-            alarmManager.setExact(AlarmManager.RTC_WAKEUP, calendar.getTimeInMillis(), pendingIntent);
-        }
     }
 
     private List<String> getSelectedDays() {

@@ -1,5 +1,7 @@
 package com.example.login;
 
+import static com.example.login.BaseApplication.CHANNEL_ID;
+
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -7,10 +9,11 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
+import android.util.Log;
+
 import androidx.core.app.NotificationCompat;
 
 public class NotificationReceiver extends BroadcastReceiver {
-    private static final String CHANNEL_ID = "medication_reminder_channel";
 
     @Override
     public void onReceive(Context context, Intent intent) {
@@ -19,6 +22,7 @@ public class NotificationReceiver extends BroadcastReceiver {
 
         // Create a notification
         createNotification(context, medicineName);
+        Log.e("TAG", "onReceive: ");
     }
 
     private void createNotification(Context context, String medicineName) {

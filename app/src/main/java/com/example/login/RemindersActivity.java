@@ -1,7 +1,10 @@
 package com.example.login;
 
+import android.app.AlarmManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
@@ -96,6 +99,16 @@ public class RemindersActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 1 && resultCode == RESULT_OK && data != null) {
             Reminder newReminder = (Reminder) data.getSerializableExtra("newReminder");
+            long timestamp = data.getLongExtra("timestamp", 0);
+            Intent notificationIntent = new Intent(this, NotificationReceiver.class);
+            notificationIntent.putExtra("medicineName", newReminder.getMedicineName());
+            PendingIntent pendingIntent = PendingIntent.getBroadcast(this, newReminder.getId(), notificationIntent, PendingIntent.FLAG_IMMUTABLE);
+
+            // Schedule the alarm
+            AlarmManager alarmManager = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+            if (alarmManager != null) {
+                alarmManager.setExact(AlarmManager.RTC_WAKEUP, timestamp, pendingIntent);
+            }
             if (newReminder != null) {
                 executorService.execute(() -> ReminderDatabase.getInstance(RemindersActivity.this).reminderDao().insert(newReminder));
                 Toast.makeText(this, "Reminder Added", Toast.LENGTH_SHORT).show();
