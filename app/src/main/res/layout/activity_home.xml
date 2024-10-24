@@ -12,6 +12,7 @@
         android:id="@+id/profileImage"
         android:layout_width="100dp"
         android:layout_height="100dp"
+        android:layout_alignParentTop="true"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="100dp" />
 
@@ -35,38 +36,38 @@
 
     <Button
         android:id="@+id/btnMyDocuments"
-        android:layout_width="320dp"
-        android:layout_height="75dp"
         android:layout_below="@id/tvLastLogin"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="50dp"
-        android:text="My Documents" />
+        android:text="My Documents"
+        android:backgroundTint="@color/foreGround"
+        android:layout_width="320dp"
+        android:layout_height="75dp"
+        android:textSize="19sp"
+        app:cornerRadius="12dp" />
 
     <Button
         android:id="@+id/btnMedicineReminders"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
         android:layout_below="@id/btnMyDocuments"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="20dp"
-        android:text="Medicine Reminders" />
-
-    <Button
-        android:id="@+id/btnAIAssistant"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/btnMedicineReminders"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="20dp"
-        android:text="AI Assistant" />
+        android:text="Medicine Reminders"
+        android:backgroundTint="@color/foreGround"
+        android:layout_width="320dp"
+        android:layout_height="75dp"
+        android:textSize="19sp"
+        app:cornerRadius="12dp"/>
 
     <Button
         android:id="@+id/btnLogOut"
-        android:layout_width="200dp"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/btnAIAssistant"
+        android:layout_below="@id/btnMedicineReminders"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="20dp"
-        android:text="Log Out" />
+        android:text="Log Out"
+        android:backgroundTint="@color/foreGround"
+        android:layout_width="320dp"
+        android:layout_height="75dp"
+        android:textSize="19sp"
+        app:cornerRadius="12dp"/>
 
 </RelativeLayout>

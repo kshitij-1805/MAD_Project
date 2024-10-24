@@ -4,6 +4,15 @@
         <!-- Customize your light theme here. -->
         <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
     </style>
+    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <!-- Primary brand color -->
+        <item name="colorPrimary">@color/backGround</item>
+
+        <!-- Secondary brand color -->
+        <item name="colorSecondary">@color/foreGround</item>
+
+        <!-- Background and text colors -->
+    </style>
 
     <style name="Theme.LogIn" parent="Base.Theme.LogIn" />
 </resources>
