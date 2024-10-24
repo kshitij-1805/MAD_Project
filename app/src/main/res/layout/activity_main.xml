@@ -44,15 +44,6 @@
 
     <!--    bg #293241-->
 
-    <Button
-        android:id="@+id/homeButton"
-        android:layout_width="200sp"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/signIn"
-        android:backgroundTint="@color/foreGround"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="20sp"
-        android:text="Go to Home" />
 
 
 </RelativeLayout>
