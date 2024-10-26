@@ -181,3 +181,13 @@ public class DocumentsActivity extends AppCompatActivity {
         });
     }
 }
+
+
+//ui reminder
+//user interaction
+//for reminder
+//arrow
+//underline
+//card view
+
+

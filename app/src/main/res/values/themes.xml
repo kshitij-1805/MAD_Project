@@ -7,6 +7,7 @@
     <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <!-- Primary brand color -->
         <item name="colorPrimary">@color/foreGround</item>
+<!--        Font-->
         <item name="android:fontFamily">@font/my_custom_font</item>
         <!-- Secondary brand color -->
         <item name="colorSecondary">@color/backGround</item>

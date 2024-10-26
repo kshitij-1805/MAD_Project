@@ -48,4 +48,5 @@
         android:layout_height="2dp"
         android:background="@color/foreGround"
         android:layout_marginTop="16dp" />
+
 </LinearLayout>

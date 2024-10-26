@@ -33,7 +33,6 @@
         android:layout_centerHorizontal="true"
         android:layout_marginTop="10sp" />
 
-
     <TextView
         android:id="@+id/mailTv"
         android:layout_width="wrap_content"
